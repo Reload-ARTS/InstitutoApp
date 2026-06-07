@@ -1,15 +1,33 @@
+# Android Studio / IntelliJ
+.idea/
 *.iml
-.gradle
-/local.properties
+
+# Gradle
+.gradle/
+build/
+*/build/
+
+# Local machine config
+local.properties
+
+# Generated APK / Bundles
+*.apk
+*.aab
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets / API keys
+app/google-services.json
+app/src/main/res/values/google_maps_api.xml
+
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
-.DS_Store
-/build
 /captures
 .externalNativeBuild
 .cxx
-local.properties
