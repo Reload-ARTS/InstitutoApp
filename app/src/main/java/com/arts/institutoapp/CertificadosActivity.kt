@@ -56,7 +56,7 @@ class CertificadosActivity : AppCompatActivity() {
         mqttClient = MqttClient.builder()
             .useMqttVersion5()
             .identifier("AndroidClient-${UUID.randomUUID()}")
-            .serverHost("a922dba2817d46e79ed6829d08e4d6c9.s1.eu.hivemq.cloud")
+            .serverHost("YOUR_MQTT_SERVER_HOST")
             .serverPort(8883) // Puerto con TLS
             .sslWithDefaultConfig() // Habilitar SSL/TLS
             .buildAsync()
@@ -66,8 +66,8 @@ class CertificadosActivity : AppCompatActivity() {
             .cleanStart(true) // Clean session
             .keepAlive(60) // Tiempo de keep alive
             .simpleAuth()
-            .username("hivemq.webclient.1733857923524")
-            .password(">?HX%8uf4FxQTrG0l3&o".toByteArray(StandardCharsets.UTF_8))
+            .username("YOUR_MQTT_USERNAME")
+            .password("YOUR_MQTT_PASSWORD".toByteArray(StandardCharsets.UTF_8))
             .applySimpleAuth()
             .send()
             .whenComplete { _, throwable ->
