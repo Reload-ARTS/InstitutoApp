@@ -1,66 +1,282 @@
 # InstitutoApp
 
-InstitutoApp es una aplicación diseñada para estudiantes de institutos o universidades, permitiendo gestionar de manera
-sencilla diversas funcionalidades relacionadas con su vida académica.
+InstitutoApp es una aplicación móvil Android desarrollada en **Kotlin** como proyecto académico.
+Su objetivo es simular una intranet estudiantil para institutos o universidades, permitiendo a un alumno acceder a módulos relacionados con su vida académica, como calendario, calificaciones, evaluación docente, solicitud de certificados y búsqueda de sedes mediante Google Maps.
+
+El proyecto fue recuperado y documentado como parte de mi portafolio profesional, manteniendo su enfoque académico original y realizando mejoras orientadas a presentación, seguridad y documentación.
+
+---
+
+## Características principales
+
+* Inicio de sesión simulado para acceso de alumno.
+* Menú principal tipo intranet estudiantil.
+* Calendario académico con gestión local de eventos.
+* Visualización de calificaciones.
+* Evaluación docente mediante sistema de estrellas.
+* Solicitud de certificados estudiantiles.
+* Integración con Firebase Firestore para almacenar solicitudes.
+* Integración con MQTT/HiveMQ para envío de mensajes.
+* Mapa interactivo con Google Maps y ubicación del usuario.
+* Gestión de marcadores personalizados en el mapa.
+* Uso de SQLite para persistencia local.
+* Uso de sensores del dispositivo como parte de funcionalidades demostrativas.
+
+---
+
+## Capturas de pantalla
+
+| Login                                   | Menú principal                                  | Calendario                                        |
+| --------------------------------------- | ----------------------------------------------- | ------------------------------------------------- |
+| ![Login](docs/screenshots/01-login.png) | ![Menú principal](docs/screenshots/02-menu.png) | ![Calendario](docs/screenshots/03-calendario.png) |
+
+| Certificados                                          | Calificaciones                                            | Evaluación docente                                        |
+| ----------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| ![Certificados](docs/screenshots/04-certificados.png) | ![Calificaciones](docs/screenshots/05-calificaciones.png) | ![Evaluación docente](docs/screenshots/06-evaluacion.png) |
+
+| Busca tu sede                                        |
+| ---------------------------------------------------- |
+| ![Busca tu sede](docs/screenshots/07-buscarsede.png) |
+
+---
 
 ## Funcionalidades
 
-### 1. **Calendario**
-- Muestra el horario del alumno logueado.
-- Permite agregar notas personalizadas relacionadas con eventos o actividades académicas.
-- Utiliza SQLite para el almacenamiento y manejo de datos del calendario con soporte CRUD (Crear, Leer, Actualizar, Eliminar).
+### Inicio de sesión
 
-### 2. **Concentración de Notas (Ver Notas)**
-- Permite al alumno ver las notas de las evaluaciones correspondientes a cada asignatura.
+La aplicación incluye una pantalla de login con credenciales de prueba.
+El login es simulado y está pensado para demostrar el flujo de acceso a la intranet estudiantil.
 
-### 3. **Evaluación Docente**
-- Los alumnos pueden evaluar a sus docentes en los períodos correspondientes.
-- Las evaluaciones se realizan con un sistema de calificación por estrellas.
+**Credenciales demo:**
 
-### 4. **Busca tu Sede**
-- Muestra un mapa con la ubicación en tiempo real del alumno.
-- Permite agregar marcadores personalizados con un título.
-- Soporta las acciones de un CRUD (Crear, Leer, Modificar, Eliminar) para la gestión de los marcadores.
-
-### 5. **Certificados**
-- Permite al alumno realizar solicitudes de certificados, tales como:
-  - Certificado de Alumno Regular.
-  - Certificado de Notas.
-  - Certificado de Asistencia.
-- Los datos de la solicitud se almacenan en Firestore.
-- Cada solicitud genera automáticamente un código único.
-- La solicitud también se envía a un servidor MQTT (HiveMQ) para su procesamiento o monitoreo adicional.
-- Incluye una funcionalidad para buscar el estado de una solicitud ingresando el RUT del alumno.
-
-## Integraciones Técnicas
-
-### **Firebase**
-- Se utiliza Firebase Firestore para almacenar y gestionar los datos de las solicitudes de certificados.
-
-### **MQTT**
-- Se integra con un servidor MQTT (HiveMQ) para enviar mensajes con los detalles de cada solicitud realizada en la app.
-- Configuración segura mediante TLS y autenticación con nombre de usuario y contraseña.
-
-### **Google Maps**
-- Implementación de mapas interactivos con Google Maps API.
-- Funcionalidad de ubicación en tiempo real.
-
-### **SQLite**
-- Manejo local de datos para el calendario con soporte CRUD.
+```text
+Usuario: alumno123
+Contraseña: 12345
+```
 
 ---
 
-### **Requisitos**
-- Android Studio (versión Koala o superior).
-- Conexión a Internet para funcionalidades relacionadas con Firebase y MQTT.
+### Calendario
+
+El módulo de calendario permite al alumno gestionar eventos o notas académicas.
+
+Funcionalidades principales:
+
+* Visualización de calendario mensual.
+* Creación de eventos.
+* Edición de eventos.
+* Eliminación de eventos.
+* Persistencia local mediante SQLite.
+
+Este módulo utiliza una base de datos local para manejar la información del calendario con operaciones CRUD.
 
 ---
 
-### **Cómo usar**
-1. Clonar este repositorio:
-   ```bash
-   git clone https://github.com/Reload-ARTS/InstitutoApp.git
-   ```
+### Calificaciones
+
+El módulo de calificaciones muestra una concentración de notas del alumno.
+
+Incluye:
+
+* Nombre de asignatura.
+* Nota obtenida.
+* Fecha asociada.
+
+Los datos utilizados en este módulo son datos de ejemplo, creados para representar el comportamiento de una sección académica de notas.
+
+---
+
+### Evaluación docente
+
+El módulo de evaluación docente permite representar un flujo básico de evaluación a profesores.
+
+Incluye:
+
+* Nombre del docente.
+* Sistema de calificación por estrellas.
+* Botón para guardar la evaluación.
+
+Este módulo fue desarrollado como una funcionalidad demostrativa dentro del contexto académico del proyecto.
+
+---
+
+### Solicitud de certificados
+
+El módulo de certificados permite simular la solicitud de documentos académicos, tales como:
+
+* Certificado de alumno regular.
+* Certificado de notas.
+* Certificado de asistencia.
+
+La solicitud considera datos como nombre, RUT, carrera, teléfono y tipo de certificado.
+
+Integraciones utilizadas:
+
+* **Firebase Firestore** para almacenar solicitudes.
+* **MQTT/HiveMQ** para publicar información de la solicitud en un broker MQTT.
+
+La pantalla también incluye una sección visual para consultar el estado de una solicitud por RUT. Esta parte quedó contemplada en la interfaz como flujo administrativo, pero no implementa una consulta real de estado en la versión actual.
+
+---
+
+### Busca tu sede
+
+El módulo de mapa permite visualizar una ubicación mediante Google Maps.
+
+Incluye:
+
+* Integración con Google Maps API.
+* Solicitud de permisos de ubicación.
+* Visualización de mapa interactivo.
+* Marcador principal en el mapa.
+* Gestión de marcadores personalizados.
+
+Esta funcionalidad fue pensada para que el alumno pudiera ubicar sedes o marcar puntos de interés, como librerías, lugares para almorzar u otros puntos útiles cercanos.
+
+---
+
+## Tecnologías utilizadas
+
+* **Kotlin**
+* **Android SDK**
+* **XML Layouts**
+* **SQLite**
+* **Firebase Firestore**
+* **Google Maps API**
+* **MQTT / HiveMQ**
+* **Gradle Kotlin DSL**
+* **SharedPreferences**
+* **Android Sensors**
+* **Android Studio**
+
+---
+
+## Estructura general del proyecto
+
+```text
+InstitutoApp/
+├── app/
+│   ├── src/main/java/com/arts/institutoapp/
+│   │   ├── MainActivity.kt
+│   │   ├── WelcomeActivity.kt
+│   │   ├── CalendarActivity.kt
+│   │   ├── AddEventActivity.kt
+│   │   ├── EditEventActivity.kt
+│   │   ├── NotasActivity.kt
+│   │   ├── EvaluacionActivity.kt
+│   │   ├── CertificadosActivity.kt
+│   │   └── MapaActivity.kt
+│   └── src/main/res/
+├── docs/
+│   ├── config/
+│   └── screenshots/
+├── build.gradle.kts
+├── settings.gradle.kts
+└── README.md
+```
+
+---
+
+## Configuración local
+
+Por seguridad, los archivos reales de configuración no están incluidos en el repositorio.
+
+Los archivos reales que deben existir localmente son:
+
+```text
+app/google-services.json
+app/src/main/res/values/google_maps_api.xml
+```
+
+Estos archivos contienen credenciales o claves necesarias para Firebase y Google Maps, por lo que están excluidos mediante `.gitignore`.
+
+En la carpeta `docs/config/` se incluyen archivos de ejemplo:
+
+```text
+docs/config/google-services.example.json
+docs/config/google_maps_api.example.xml
+```
+
+Para ejecutar el proyecto con integraciones reales, se deben copiar o recrear estos archivos en sus ubicaciones correspondientes y reemplazar los valores de ejemplo por credenciales válidas.
+
+---
+
+## Configuración de MQTT
+
+La integración MQTT fue desarrollada utilizando HiveMQ Cloud.
+
+En la versión pública del repositorio, las credenciales reales fueron reemplazadas por valores de ejemplo:
+
+```text
+YOUR_MQTT_SERVER_HOST
+YOUR_MQTT_USERNAME
+YOUR_MQTT_PASSWORD
+```
+
+Para probar la integración real, se deben configurar credenciales válidas de un broker MQTT compatible con TLS.
+
+---
+
+## Requisitos
+
+* Android Studio.
+* Android SDK configurado.
+* Dispositivo físico o emulador Android.
+* Conexión a Internet para funcionalidades relacionadas con Firebase, MQTT y Google Maps.
+* Credenciales válidas para Firebase y Google Maps si se desean probar las integraciones reales.
+
+---
+
+## Instalación y ejecución
+
+1. Clonar el repositorio:
+
+```bash
+git clone https://github.com/Reload-ARTS/InstitutoApp.git
+```
+
 2. Abrir el proyecto en Android Studio.
-3. Configurar las credenciales necesarias para Firebase y MQTT en los archivos correspondientes.
-4. Ejecutar la app en un emulador o dispositivo físico.
+
+3. Sincronizar Gradle.
+
+4. Configurar los archivos locales requeridos:
+
+```text
+app/google-services.json
+app/src/main/res/values/google_maps_api.xml
+```
+
+5. Ejecutar la aplicación en un emulador o dispositivo físico.
+
+---
+
+## Estado del proyecto
+
+Este proyecto corresponde a una aplicación académica recuperada y modernizada para portafolio.
+
+La app compila y ejecuta correctamente en Android Studio.
+El objetivo actual no es reescribir completamente la aplicación, sino conservar su valor académico, documentarla correctamente y presentarla de forma profesional.
+
+---
+
+## Mejoras futuras
+
+Algunas mejoras posibles para una futura versión:
+
+* Reemplazar la imagen de login por un logo propio.
+* Mejorar la interfaz visual general.
+* Implementar autenticación real.
+* Completar la consulta de estado de certificados.
+* Persistir evaluaciones docentes.
+* Mejorar la arquitectura del proyecto.
+* Separar configuración sensible mediante archivos locales o variables de entorno.
+* Generar una APK demo para distribución.
+* Agregar pruebas unitarias o instrumentadas.
+
+---
+
+## Autor
+
+**Antonio Toro Sagredo**
+Analista Programador
+Proyecto académico recuperado y documentado como parte de portafolio profesional.
